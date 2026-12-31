@@ -8,18 +8,17 @@ El gemelo digital es una representación muy similar al diseño final de la máq
 
 ## Máquina WAAM
 
-El modelado y el diseño primario de la máquina se realizaron con el equipo del Proyecto Aplicado de Ingeniería (PAI), Universidad Nacional de Colombia, Sede Bogotá.
+**Equipo PAI:** Jorge Nicolás Garzón Acevedo, David Steven Pinzón Hernández, David Santiago Pérez Martínez, Samuel Esteban Bermúdez Villareal y David Santiago Pirateque Suárez.
+
+El modelado y el diseño de la máquina se realizaron con el equipo del Proyecto Aplicado de Ingeniería (PAI), Universidad Nacional de Colombia, Sede Bogotá, equipo que tuve el honor de liderar.
 
 | Contribución | Autores |
 |---|---|
 | Diseños primarios de la máquina | Equipo PAI |
-| Tablero eléctrico | David Steven Pinzón Hernández, con Jorge Nicolás Garzón Acevedo |
-| Algunas partes del diseño móvil y las estructuras inferiores | David Santiago Pérez Martínez y Samuel Esteban Bermúdez Villareal, con Jorge Nicolás Garzón Acevedo |
-| Algunos planos de fabricación | David Santiago Pirateque Suárez, con Jorge Nicolás Garzón Acevedo |
+| Tablero eléctrico, diseño de circuitos e Instrumentación | David Steven Pinzón Hernández, Jorge Nicolás Garzón Acevedo |
+| Partes del diseño móvil y las estructuras inferiores | David Santiago Pérez Martínez Samuel Esteban Bermúdez Villareal, Jorge Nicolás Garzón Acevedo |
+| Planos de fabricación | Samuel Esteban Bermúdez Villareal, David Santiago Pirateque Suárez, Jorge Nicolás Garzón Acevedo|
 | Ensamble de la máquina real | Todo el equipo |
-| Liderazgo y participación en todos los ámbitos | Jorge Nicolás Garzón Acevedo |
-
-**Equipo PAI:** Jorge Nicolás Garzón Acevedo (líder), David Steven Pinzón Hernández, David Santiago Pérez Martínez, Samuel Esteban Bermúdez Villareal y David Santiago Pirateque Suárez.
 
 ## Grupo de investigación
 
