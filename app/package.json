@@ -1,0 +1,159 @@
+{
+  "name": "dt-waam",
+  "productName": "DT-WAAM",
+  "version": "0.9.0",
+  "description": "Gemelo digital, preparación de piezas y supervisión para WAAM (manufactura aditiva por arco y alambre)",
+  "author": {
+    "name": "Jorge Nicolás Garzón Acevedo",
+    "email": "jngarzona@unal.edu.co"
+  },
+  "license": "SEE LICENSE IN LICENSE.md",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "servidor": "node backend/server.js",
+    "planta": "node tools/planta-virtual.js",
+    "test": "node tools/prueba-geometria.js && node tools/prueba-seguridad.js && node tools/prueba-integracion.js",
+    "test:interfaz": "node tools/prueba-interfaz.js",
+    "avisos": "node tools/genera-avisos.js",
+    "sbom": "npm sbom --sbom-format cyclonedx --omit=dev",
+    "dist": "electron-builder --publish never",
+    "repositorio": "node tools/configurar-repositorio.js"
+  },
+  "build": {
+    "appId": "co.edu.unal.arges.dtwaam",
+    "productName": "DT-WAAM",
+    "copyright": "Copyright (c) 2026 Jorge Nicolás Garzón Acevedo. Todos los derechos reservados.",
+    "artifactName": "DT-WAAM-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "package.json",
+      "backend/**",
+      "web/**",
+      "node_modules/**",
+      "!node_modules/pyodide/{*.map,console*.html,*.d.ts}",
+      "!**/{test,tests,example,examples,docs}/**"
+    ],
+    "extraResources": [
+      {
+        "from": "../CREDITOS.md",
+        "to": "CREDITOS.md"
+      },
+      {
+        "from": "../LICENSE.md",
+        "to": "LICENSE.md"
+      },
+      {
+        "from": "../TERMINOS.md",
+        "to": "TERMINOS.md"
+      },
+      {
+        "from": "../PRIVACIDAD.md",
+        "to": "PRIVACIDAD.md"
+      },
+      {
+        "from": "../AVISOS_TERCEROS.md",
+        "to": "AVISOS_TERCEROS.md"
+      }
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableCookieEncryption": true,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "grantFileProtocolExtraPrivileges": false
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "language": "3082",
+      "installerLanguages": [
+        "es_ES"
+      ],
+      "deleteAppDataOnUninstall": false
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.graphics-design",
+      "identity": null
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Science",
+      "maintainer": "Jorge Nicolás Garzón Acevedo <jngarzona@unal.edu.co>"
+    }
+  },
+  "dependencies": {
+    "aedes": "^1.2.0",
+    "clipper-lib": "^6.4.2",
+    "earcut": "^2.2.4",
+    "fflate": "^0.8.4",
+    "jsmodbus": "^5.0.0",
+    "mqtt": "^5.16.1",
+    "node-opcua-client": "^2.187.29",
+    "occt-import-js": "^0.0.23",
+    "pyodide": "^314.0.8",
+    "saxes": "^6.0.0",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "electron": "^45.3.3",
+    "electron-builder": "^26.18.0",
+    "node-opcua": "^2.187.29",
+    "puppeteer-core": "^25.17.0",
+    "three": "^0.187.0"
+  },
+  "homepage": "https://github.com/USUARIO/dt-waam",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/USUARIO/dt-waam.git"
+  }
+}

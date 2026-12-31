@@ -1,0 +1,65 @@
+[
+ {
+  "id": "jarron-hexagonal-girado",
+  "titulo": "Jarrón hexagonal girado",
+  "autor": "ARGES - UNAL",
+  "descripcion": "Hexágono que gira 60° en 60 mm de altura. Sirve para ver la rotación del punto de inicio.",
+  "material": "Acero al carbono",
+  "maquina": "Cartesiana de 3 ejes",
+  "etiquetas": [
+   "demostración",
+   "pared delgada"
+  ],
+  "licencia": "CC0-1.0",
+  "archivo": "jarron_hexagonal_girado.stl",
+  "sha256": "d2eb6bb2a3613141ab7bdd0f5bec4d44e6f94a9ceec0009a40dfbfd413fdfac7",
+  "tamano": [
+   80.0,
+   80.0,
+   60.0
+  ],
+  "triangulos": 372
+ },
+ {
+  "id": "brida-con-agujero",
+  "titulo": "Brida con agujero",
+  "autor": "ARGES - UNAL",
+  "descripcion": "Disco de 110 mm con agujero de 44 mm. Dos perímetros y relleno alterno.",
+  "material": "Acero al carbono",
+  "maquina": "Cartesiana de 3 ejes",
+  "etiquetas": [
+   "brida",
+   "relleno"
+  ],
+  "licencia": "CC0-1.0",
+  "archivo": "brida_con_agujero.stl",
+  "sha256": "2f9587f852f75c97146741a66f876b925a3ddf04777cc6b64d078db8e771735c",
+  "tamano": [
+   110.0,
+   110.0,
+   16.0
+  ],
+  "triangulos": 576
+ },
+ {
+  "id": "soporte-en-l",
+  "titulo": "Soporte en L",
+  "autor": "ARGES - UNAL",
+  "descripcion": "Perfil en L de 40 mm de alto con un perímetro y relleno.",
+  "material": "Acero al carbono",
+  "maquina": "Cartesiana de 3 ejes",
+  "etiquetas": [
+   "soporte",
+   "estructural"
+  ],
+  "licencia": "CC0-1.0",
+  "archivo": "soporte_L.stl",
+  "sha256": "200e68b85edf5cba618eed314d44fd0c68f529f2cce0372e6805f1893f5ec841",
+  "tamano": [
+   100.0,
+   60.0,
+   40.0
+  ],
+  "triangulos": 20
+ }
+]

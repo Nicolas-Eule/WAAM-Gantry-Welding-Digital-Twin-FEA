@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DT-WAAM - Gemelo digital</title>
+<link rel="icon" href="assets/icono.png">
+<link rel="stylesheet" href="style.css">
+<script src="tema.js"></script>
+<script src="shared/colocar.js"></script>
+<script src="shared/efector.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+<header>
+  <div class="brand"><b>DT-WAAM</b><span id="mname">Gemelo digital</span></div>
+  <div class="pill" id="src">--</div>
+  <div class="pill" id="status">--</div>
+  <div class="pill ghost" id="prog">Sin programa</div>
+  <div class="grow"></div>
+  <div class="pill ghost" id="alarmCount" hidden></div>
+  <button id="pjOpen" class="icon" title="Abrir un proyecto .dtwaam">Abrir proyecto</button>
+  <button id="pjSave" class="icon" title="Guardar pieza, programa y parámetros en un archivo">Guardar proyecto</button>
+  <button id="themeBtn" class="icon" title="Cambiar entre modo claro y oscuro">◐ Tema</button>
+  <button id="estop" title="Solicita el paro al controlador. No sustituye el paro de emergencia cableado.">PARO</button>
+</header>
+<main>
+  <section id="left">
+    <div id="view">
+      <div id="dro"></div>
+      <div id="vtools">
+        <div class="grp" id="viewOpts"></div>
+      </div>
+      <div id="cubeWrap"><div id="cube"></div><button id="homeBtn" title="Vista inicial (F6)">⌂</button></div>
+      <div id="navhelp"></div>
+      <div id="legend" hidden></div>
+      <div id="loading">Cargando modelo de la máquina…</div>
+      <div id="banner" hidden></div>
+      <div id="repro" hidden>
+        <button id="rPlay" title="Imprimir en simulación (espacio)"><i class="ic play"></i></button>
+        <button id="rStop" title="Detener"><i class="ic alto"></i></button>
+        <div class="rInfo"><div><b id="rCapa"></b><span id="rT" title="Tiempo del proceso, y lo que falta a la velocidad elegida"></span></div><div class="bar"><i id="rBar"></i></div></div>
+        <div class="rVel" title="Velocidad de la simulación. También con las teclas + y −"><button id="rMenos" aria-label="Más lento">−</button><input id="rVel" type="range" min="0" max="6" step="1" value="0" aria-label="Velocidad"><button id="rMas" aria-label="Más rápido">+</button><output id="rVelT">×1</output></div>
+      </div>
+      <div id="drop" hidden>Suelte el archivo: STL, 3MF, OBJ, AMF, STEP, G-code, Python, proyecto o paquete</div>
+    </div>
+    <div id="tiles"></div>
+  </section>
+  <aside>
+    <nav id="tabs"></nav>
+    <div id="panels">
+      <div class="panel" data-tab="Operación">
+        <h3>Movimiento manual</h3>
+        <div class="row" id="steps"></div>
+        <div id="jog"></div>
+        <div class="row"><label>Avance <input id="jogF" type="number" value="1200" min="10" max="9000"> mm/min</label><button id="home">Referenciar</button></div>
+        <div class="row"><label>Ir a X <input id="gx" type="number" step="0.1"></label><label>Y <input id="gy" type="number" step="0.1"></label><label>Z <input id="gz" type="number" step="0.1"></label><button id="goto">Ir</button></div>
+        <h3>Efector</h3>
+        <div class="seg wide" id="efSeg"></div>
+        <p class="note" id="efNota"></p>
+        <div class="row" id="munRow" hidden><label>B, inclinación <input id="gb" type="number" step="1"> °</label><label>C, giro <input id="gc" type="number" step="1"> °</label><button id="goBC">Girar</button></div>
+        <h3>Programa</h3>
+        <div id="pinfo" class="kv"></div>
+        <div class="bar"><i id="pbar"></i></div>
+        <div class="row"><button id="start" class="go">Iniciar</button><button id="pause" class="hold">Pausar</button><button id="resume">Reanudar</button><button id="stop" class="halt">Detener</button><button id="reset">Restablecer</button></div>
+        <h3>Proceso</h3>
+        <div class="row"><label>Voltaje <input id="sv" type="number" step="0.1"> V</label><label>Alambre <input id="sw" type="number" step="0.1"> m/min</label><button id="setp">Aplicar</button></div>
+        <p class="note" id="opnote"></p>
+      </div>
+
+      <div class="panel" data-tab="Preparar" hidden>
+        <div class="seg wide" id="srcSeg"></div>
+        <div class="sub" data-src="Ejemplos"><div id="exlist"></div></div>
+        <div class="sub" data-src="G-code" hidden>
+          <div class="row"><button id="gOpen">Abrir archivo…</button><button id="gShow" class="pri">Visualizar</button><button id="gSave">Descargar</button></div>
+          <textarea id="gedit" spellcheck="false" placeholder="Pegue o abra un programa G-code (Mach3). Coordenadas de pieza en mm; Z0 = superficie del sustrato."></textarea>
+        </div>
+        <div class="sub" data-src="Python" hidden>
+          <div class="row"><label>Motor <select id="pyEngine"><option value="pyodide">Integrado, aislado</option><option value="system">Python del equipo</option></select></label>
+            <button id="pyOpen">Abrir .py…</button><button id="pyRun" class="pri">Ejecutar y visualizar</button><button id="pySave">Guardar .py</button></div>
+          <textarea id="pyedit" spellcheck="false"></textarea>
+          <pre id="pyout" hidden></pre>
+          <details class="note"><summary>Cómo escribir el script</summary>
+            <p>Todo lo que el script imprime con <code>print()</code> se interpreta como G-code. El módulo <code>waam</code> trae ayudas:
+            <code>inicio(avance, voltaje, alambre)</code>, <code>capa(n)</code>, <code>trayectoria(puntos, z, cerrar)</code>, <code>rapido(x, y, z)</code>,
+            <code>soldar(x, y, z)</code>, <code>arco(True/False)</code>, <code>esperar(s)</code>, <code>poligono(cx, cy, r, lados)</code>, <code>circulo(cx, cy, r)</code>, <code>fin(z)</code>.</p>
+            <p>El motor integrado trae la librería estándar y está aislado: el script no puede leer sus archivos, usar la red ni mover la máquina. El Python del equipo sirve para usar numpy u otras librerías, pero corre con todos sus permisos; se habilita en Ajustes. Límite de 30 s.</p>
+          </details>
+        </div>
+        <div class="sub" data-src="Pieza 3D" hidden>
+          <div class="row"><button id="stlOpen" class="pri">Abrir pieza…</button><span id="stlName" class="muted">STL, 3MF, OBJ, AMF o STEP. También puede arrastrarla sobre la vista 3D.</span></div>
+          <div id="malla" class="kv"></div>
+          <div id="mallaNotas"></div>
+          <h3>Tamaño y posición</h3>
+          <div id="posform" class="form"></div>
+          <div class="row"><button id="oriAuto" disabled title="Prueba las caras más grandes como base y elige la de menor voladizo">Orientar para menos voladizo</button><button id="oriCara" disabled>Apoyar en la cara mayor</button></div>
+          <div class="row"><label>Holgura <input id="holgura" type="number" value="10" min="0" max="200"> mm</label><button id="ajVol" disabled>Ajustar al volumen</button><label><input type="checkbox" id="ajRed" checked> Solo reducir</label></div>
+          <h3>Laminado</h3>
+          <div id="stlform" class="form"></div>
+          <div class="row"><button id="stlSlice" class="pri" disabled>Laminar y visualizar</button><label><input type="checkbox" id="stlShow" checked> Mostrar pieza</label></div>
+          <p class="note" id="stlInfo"></p>
+        </div>
+        <div class="sub" data-src="Paramétrico" hidden>
+          <div id="camform" class="form"></div>
+          <div class="row"><button id="camgen" class="pri">Generar y visualizar</button></div>
+        </div>
+
+        <h3>Rutina de limpieza</h3>
+        <div class="row"><button id="liBtn">Activar rutina de limpieza</button><label>Limpiar al bajar a <input id="liT" type="number" min="40" max="500" step="5"> °C</label></div>
+        <p class="note" id="liNota"></p>
+        <h3>Sustrato</h3>
+        <div class="row"><label><input type="checkbox" id="suOn"> Placa base</label><label><input type="checkbox" id="suAuto"> Ajustar a la pieza</label></div>
+        <div id="suform" class="form"></div>
+        <h3>Pieza en la mesa</h3>
+        <div class="row"><span class="muted">Origen de pieza (G54) en máquina</span></div>
+        <div class="row"><label>X <input id="ox" type="number" step="1"></label><label>Y <input id="oy" type="number" step="1"></label><label>Z <input id="oz" type="number" step="0.1"></label><button id="oApply">Aplicar</button><button id="oCenter">Centrar</button></div>
+        <div id="pieceInfo" class="kv"></div>
+        <h3>Capas</h3>
+        <div class="row"><input type="range" id="layer" min="1" max="1" value="1" class="grow"><b id="layerLbl" class="num">--</b></div>
+        <div class="row"><label><input type="checkbox" id="onlyLayer"> Solo esta capa</label><label><input type="checkbox" id="showTravel" checked> Desplazamientos</label><button id="fitPiece">Encuadrar pieza</button></div>
+        <h3>Resumen</h3>
+        <div id="lstats" class="kv"></div>
+        <h3>Temperatura al iniciar cada capa (modelo)</h3>
+        <canvas id="termo" width="820" height="230"></canvas>
+        <p class="note" id="termoNota"></p>
+        <h3>Diagnóstico</h3>
+        <div id="lint"></div>
+        <h3>Exportar</h3>
+        <div class="row"><button id="exp" class="pri">Exportar paquete de fabricación</button><button id="ver">Verificar paquete…</button></div>
+        <p class="note">El paquete contiene el G-code, su huella SHA-256, la firma de este equipo y el informe con los parámetros congelados. Con errores en el diagnóstico no se exporta.</p>
+        <p class="note">Huella del programa: <code id="sha">--</code></p>
+      </div>
+
+      <div class="panel" data-tab="Proceso" hidden>
+        <h3>Tendencias (últimos 2 min)</h3>
+        <canvas id="trend" width="820" height="560"></canvas>
+        <h3>Indicadores de la sesión</h3>
+        <div id="kpis" class="kv"></div>
+        <div class="row"><button id="kreset">Reiniciar indicadores</button><a class="btn" href="/api/historial.csv">Exportar historial CSV</a></div>
+      </div>
+      <div class="panel" data-tab="Galería" hidden>
+        <div class="row"><input id="gq" type="search" placeholder="Buscar por nombre, etiqueta, material o máquina" class="grow"><button id="gnet" title="Consulta el catálogo publicado por el grupo">Buscar piezas nuevas</button></div>
+        <div id="gal"></div>
+        <h3>Publicar una pieza</h3>
+        <p class="note">Nada se envía desde aquí. Se prepara un archivo con la malla limpia de metadatos y su ficha; usted lo adjunta en el formulario público del grupo, donde se revisa antes de aparecer en la galería. No incluye G-code ni parámetros.</p>
+        <div id="pubform" class="form"></div>
+        <div id="pubdec"></div>
+        <div class="row"><button id="pubGo" class="pri">Preparar publicación</button><button id="pubWeb">Abrir formulario del grupo</button></div>
+      </div>
+      <div class="panel" data-tab="Conexiones" hidden>
+        <h3>Fuente de datos y control</h3>
+        <div id="conns"></div>
+        <div id="conndet"></div>
+        <h3>Interfaces de red de este equipo</h3>
+        <div id="nets" class="kv"></div>
+        <h3>Servicios del gemelo</h3>
+        <div id="svc" class="form"></div>
+        <p class="note">La API local queda en <code id="apiurl"></code> (REST <code>/api/state</code>, WebSocket <code>/ws</code>). Los cambios de servicios se aplican al reiniciar la aplicación.</p>
+      </div>
+      <div class="panel" data-tab="Registro" hidden>
+        <h3>Alarmas activas</h3>
+        <div id="alarms"></div>
+        <h3>Contadores de uso</h3>
+        <div id="maint"></div>
+        <p class="note">Los contadores se integran a partir del movimiento y del tiempo de arco observados por el gemelo y se guardan en la carpeta de datos.</p>
+        <h3>Registro de eventos</h3>
+        <div id="events"></div>
+      </div>
+      <div class="panel" data-tab="Ajustes" hidden>
+        <h3>Perfil para los informes</h3>
+        <div id="perfil" class="form"></div>
+        <p class="note">Opcional. Se guarda solo en este equipo; no hay cuenta ni contraseña.</p>
+        <h3>Límites del equipo</h3>
+        <div id="limites" class="form"></div>
+        <h3>Pistola</h3>
+        <div id="pistola" class="form"></div>
+        <h3>Muñeca de 2 ejes</h3>
+        <div id="muneca" class="form"></div>
+        <h3>Grata de limpieza</h3>
+        <div id="grata" class="form"></div>
+        <p class="note">Posición de la grata cuando apunta hacia abajo, respecto a la punta del soporte fijo. Mídala en la máquina antes de usar un programa con limpieza.</p>
+        <h3>Zonas de exclusión</h3>
+        <div id="zonas"></div>
+        <div class="row"><button id="zAdd">Agregar zona</button></div>
+        <p class="note">Prensas, sujetadores o sensores que la pistola no debe tocar. Coordenadas de máquina en mm.</p>
+        <div class="row"><button id="cfgSave" class="pri">Guardar ajustes</button></div>
+        <h3>Seguridad</h3>
+        <div class="row"><label><input type="checkbox" id="pySis"> Permitir el Python del equipo</label></div>
+        <p class="note">Un script ejecutado así puede leer y borrar sus archivos. Actívelo solo para código que usted escribió o revisó.</p>
+        <h3>Privacidad y datos</h3>
+        <div class="row"><label><input type="checkbox" id="prHist"> Guardar historial y eventos</label><label>durante <input id="prDias" type="number" min="1" max="3650"> días</label></div>
+        <div class="row"><button id="datExp">Descargar mis datos</button><button id="datDel" class="halt">Eliminar mis datos…</button></div>
+        <p class="note">Todo queda en este equipo. La aplicación no envía estadísticas ni archivos. Solo usa internet cuando usted pide buscar piezas o actualizaciones.</p>
+        <h3>Acerca de</h3>
+        <div id="acerca" class="kv"></div>
+        <div class="row"><button id="updBtn">Buscar actualizaciones</button><button id="termBtn">Condiciones de uso</button></div>
+        <p class="note" id="updMsg"></p>
+      </div>
+    </div>
+  </aside>
+</main>
+<input id="fileAny" type="file" hidden>
+<dialog id="dlg"><form method="dialog"><h2 id="dlgT"></h2><div id="dlgB"></div><div class="row fin" id="dlgF"></div></form></dialog>
+<div id="toast" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

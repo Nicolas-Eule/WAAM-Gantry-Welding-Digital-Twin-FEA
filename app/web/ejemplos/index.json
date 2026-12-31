@@ -1,0 +1,62 @@
+[
+ {
+  "tipo": "gcode",
+  "archivo": "muro_recto.tap",
+  "nombre": "Muro recto 150 mm",
+  "desc": "12 capas en zigzag, retroceso de cráter de 1 mm, 45 s entre capas."
+ },
+ {
+  "tipo": "gcode",
+  "archivo": "cilindro_d80.tap",
+  "nombre": "Cilindro Ø80 mm",
+  "desc": "15 capas con el inicio repartido por el ángulo áureo."
+ },
+ {
+  "tipo": "python",
+  "archivo": "torre_hexagonal.py",
+  "nombre": "Torre hexagonal (Python)",
+  "desc": "20 capas, inicio rotado un vértice por capa."
+ },
+ {
+  "tipo": "python",
+  "archivo": "muro_sinusoidal.py",
+  "nombre": "Muro ondulado (Python)",
+  "desc": "Muro sinusoidal de 160 mm, 15 capas en zigzag."
+ },
+ {
+  "tipo": "python",
+  "archivo": "cilindro_doble_pared.py",
+  "nombre": "Cilindro de doble pared (Python)",
+  "desc": "Dos cordones concéntricos por capa."
+ },
+ {
+  "tipo": "stl",
+  "archivo": "jarron_hexagonal_girado.stl",
+  "nombre": "Jarrón hexagonal girado (STL)",
+  "desc": "Hexágono que gira 60° en 60 mm. Laminado con un perímetro.",
+  "params": {
+   "perimetros": 1,
+   "relleno": false
+  }
+ },
+ {
+  "tipo": "stl",
+  "archivo": "brida_con_agujero.stl",
+  "nombre": "Brida con agujero (STL)",
+  "desc": "Disco Ø110 con agujero Ø44. Dos perímetros y relleno alterno 0°/90°.",
+  "params": {
+   "perimetros": 2,
+   "relleno": true
+  }
+ },
+ {
+  "tipo": "stl",
+  "archivo": "soporte_L.stl",
+  "nombre": "Soporte en L (STL)",
+  "desc": "Perfil en L de 40 mm de alto, un perímetro y relleno.",
+  "params": {
+   "perimetros": 1,
+   "relleno": true
+  }
+ }
+]

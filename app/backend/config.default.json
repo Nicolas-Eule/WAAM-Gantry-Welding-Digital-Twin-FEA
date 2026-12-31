@@ -1,0 +1,310 @@
+{
+  "machine": {
+    "name": "Máquina WAAM cartesiana (demostración)",
+    "_nota": "Volumen de trabajo de la máquina de ejemplo. Velocidades de demostración. Ajuste todo a su equipo antes de conectar.",
+    "axes": {
+      "x": {
+        "min": 0,
+        "max": 720,
+        "vmax": 25,
+        "lead": 8,
+        "cadPose": 392,
+        "cadAxis": "z",
+        "sign": 1,
+        "desc": "Carro de la pistola MIG sobre el pórtico (husillo Ø8)"
+      },
+      "y": {
+        "min": 0,
+        "max": 650,
+        "vmax": 25,
+        "lead": 5,
+        "cadPose": 272,
+        "cadAxis": "x",
+        "sign": 1,
+        "desc": "Mecanismo superior completo (2 husillos de bolas sincronizados)"
+      },
+      "z": {
+        "min": 0,
+        "max": 200,
+        "vmax": 25,
+        "lead": 5,
+        "cadPose": 150,
+        "cadAxis": "y",
+        "sign": 1,
+        "desc": "Viga del eje X (2 husillos de bolas)"
+      }
+    },
+    "tipCad": [
+      833,
+      70,
+      32
+    ],
+    "antorcha": {
+      "_nota": "Envolvente de la pistola, medida desde la punta del alambre: boquilla y cuerpo como cilindros.",
+      "radioBoquilla": 11,
+      "alturaBoquilla": 13,
+      "radioCuerpo": 35,
+      "alturaCuerpo": 85
+    },
+    "zonas": [],
+    "muneca": {
+      "_nota": "Muñeca de 2 ejes: C gira en Z y B inclina. L: del eje B a la punta del alambre. dz: cuánto más abajo queda la punta que con el soporte fijo.",
+      "activa": false,
+      "L": 130,
+      "dz": 40,
+      "bMax": 60,
+      "cMax": 90,
+      "vmax": 60
+    },
+    "grata": {
+      "_nota": "Grata en su muñeca de 2 ejes (V gira en Z, U inclina; guardada en U90 V-90). dx, dy: centro de la grata respecto a la punta del soporte fijo cuando apunta hacia abajo. dz: altura de las cerdas sobre esa punta. L: del eje U a las cerdas.",
+      "dx": 0,
+      "dy": 207,
+      "dz": -25,
+      "L": 115,
+      "radio": 37.5,
+      "uMax": 90,
+      "vMax": 90,
+      "vmax": 90
+    }
+  },
+  "process": {
+    "wireDiameter": 1.2,
+    "wireDensity": 7850,
+    "arcEfficiency": 0.8,
+    "setV": 18.0,
+    "setWfs": 4.0,
+    "setGas": 12,
+    "thermal": {
+      "mEff": 2.0,
+      "cp": 490,
+      "tau": 120,
+      "tAmb": 20
+    },
+    "limits": {
+      "tempMax": 450,
+      "tempInterpass": 200,
+      "vMin": 14,
+      "vMax": 32,
+      "iMax": 300,
+      "gasMin": 8,
+      "desvMax": 2.0,
+      "sigmaI": 25,
+      "wfsMin": 1,
+      "wfsMax": 15,
+      "avanceMax": 2000
+    },
+    "layerH": 2.0,
+    "standoff": 2.0,
+    "_nota": "VALORES DE DEMOSTRACIÓN. No son una receta de proceso: califique los suyos."
+  },
+  "gcode": {
+    "arcOn": "M3",
+    "arcOff": "M5",
+    "dwellUnits": "s",
+    "rapidFeed": 1500
+  },
+  "maintenance": {
+    "lubricacionHusillosKm": 100,
+    "puntaContactoHorasArco": 8,
+    "boquillaHorasArco": 4,
+    "revisionGeneralHoras": 200
+  },
+  "server": {
+    "port": 8765,
+    "remote": false,
+    "token": ""
+  },
+  "broker": {
+    "enabled": false,
+    "port": 1883
+  },
+  "activeConnection": "sim",
+  "connections": [
+    {
+      "id": "sim",
+      "name": "Simulación interna (sin hardware)",
+      "driver": "sim"
+    },
+    {
+      "id": "rpi-ros",
+      "name": "Raspberry Pi 5 - ROS 2 (rosbridge)",
+      "driver": "rosbridge",
+      "endpoints": [
+        {
+          "name": "Ethernet",
+          "host": "192.168.10.2",
+          "port": 9090
+        },
+        {
+          "name": "Wi-Fi",
+          "host": "raspberrypi.local",
+          "port": 9090
+        }
+      ],
+      "opts": {
+        "stateTopic": "/waam/state",
+        "cmdTopic": "/waam/cmd",
+        "program": false,
+        "jointTopic": "/joint_states",
+        "joints": {
+          "x": "eje_x",
+          "y": "eje_y",
+          "z": "eje_z"
+        }
+      }
+    },
+    {
+      "id": "rpi-mqtt",
+      "name": "Raspberry Pi 5 - MQTT",
+      "driver": "mqtt",
+      "endpoints": [
+        {
+          "name": "Ethernet",
+          "host": "192.168.10.2",
+          "port": 1883
+        },
+        {
+          "name": "Wi-Fi",
+          "host": "raspberrypi.local",
+          "port": 1883
+        }
+      ],
+      "opts": {
+        "base": "waam",
+        "username": "",
+        "password": "",
+        "program": false
+      }
+    },
+    {
+      "id": "nodered",
+      "name": "PLC vía Node-RED (MQTT)",
+      "driver": "mqtt",
+      "endpoints": [
+        {
+          "name": "Ethernet",
+          "host": "192.168.10.5",
+          "port": 1883
+        },
+        {
+          "name": "Wi-Fi",
+          "host": "192.168.1.50",
+          "port": 1883
+        }
+      ],
+      "opts": {
+        "base": "waam",
+        "username": "",
+        "password": "",
+        "program": false
+      }
+    },
+    {
+      "id": "plc-opcua",
+      "name": "PLC directo - OPC UA (S7-1500 / PAC)",
+      "driver": "opcua",
+      "endpoints": [
+        {
+          "name": "Ethernet",
+          "host": "192.168.10.10",
+          "port": 4840
+        },
+        {
+          "name": "Wi-Fi",
+          "host": "192.168.1.10",
+          "port": 4840
+        }
+      ],
+      "opts": {
+        "prefix": "ns=3;s=\"DB_WAAM\".",
+        "quote": true,
+        "interval": 100,
+        "username": "",
+        "password": "",
+        "nodes": {
+          "x": "PosX",
+          "y": "PosY",
+          "z": "PosZ",
+          "status": "Estado",
+          "arc": "ArcoOn",
+          "busy": "Ocupado",
+          "homed": "Referenciado",
+          "V": "Voltaje",
+          "I": "Corriente",
+          "wfs": "VelAlambre",
+          "gas": "Gas",
+          "temp": "Temperatura",
+          "line": "Linea",
+          "cmdCode": "CmdCodigo",
+          "cmdSeq": "CmdSeq",
+          "tx": "ObjX",
+          "ty": "ObjY",
+          "tz": "ObjZ",
+          "feed": "Avance",
+          "arcReq": "ArcoReq",
+          "setV": "SetVoltaje",
+          "setWfs": "SetVelAlambre"
+        }
+      }
+    },
+    {
+      "id": "plc-modbus",
+      "name": "PLC directo - Modbus TCP",
+      "driver": "modbus",
+      "endpoints": [
+        {
+          "name": "Ethernet",
+          "host": "192.168.10.10",
+          "port": 502
+        },
+        {
+          "name": "Wi-Fi",
+          "host": "192.168.1.10",
+          "port": 502
+        }
+      ],
+      "opts": {
+        "unitId": 1,
+        "interval": 100,
+        "wordSwap": false
+      }
+    }
+  ],
+  "configVersion": 6,
+  "workOffset": {
+    "x": 360,
+    "y": 325,
+    "z": 9.525
+  },
+  "receta": {},
+  "python": {
+    "sistema": false
+  },
+  "privacidad": {
+    "historial": true,
+    "diasHistorial": 90
+  },
+  "perfil": {
+    "nombre": "",
+    "institucion": ""
+  },
+  "aceptado": null,
+  "sustrato": {
+    "activo": true,
+    "auto": true,
+    "margen": 30,
+    "L": 200,
+    "W": 200,
+    "x": 360,
+    "y": 325,
+    "espesor": 9.525
+  },
+  "limpieza": {
+    "_nota": "Rutina de limpieza: en cada espera la grata limpia lo recién depositado cuando baja a temp [°C]. avance en mm/min, penetracion de las cerdas en mm.",
+    "activa": false,
+    "temp": 150,
+    "avance": 900,
+    "penetracion": 0.5
+  }
+}
