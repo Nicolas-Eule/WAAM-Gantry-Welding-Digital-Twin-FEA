@@ -703,15 +703,18 @@ Documentos: [licencia](LICENSE.md), [términos de uso](TERMINOS.md), [privacidad
 
 ## 14. Créditos
 
-El diseño y desarrollo de este gemelo digital corresponden únicamente a **Jorge Nicolás Garzón Acevedo**.
+El diseño y desarrollo de este gemelo digital y el análisis multifásico con elementos finitos y de modelación matemática de los sistemas corresponden únicamente a **Jorge Nicolás Garzón Acevedo**.
 
-| Contribución a la máquina | Autores |
+
+
+El modelado y el diseño de la máquina se realizaron con el equipo del Proyecto Aplicado de Ingeniería (PAI), Universidad Nacional de Colombia, Sede Bogotá, equipo que tuve el honor de liderar.
+
+| Contribución | Autores |
 |---|---|
-| Diseños primarios | Equipo del Proyecto Aplicado de Ingeniería (PAI) |
-| Tablero eléctrico | David Steven Pinzón Hernández, con Jorge Nicolás Garzón Acevedo |
-| Algunas partes del diseño móvil y las estructuras inferiores | David Santiago Pérez Martínez y Samuel Esteban Bermúdez Villareal, con Jorge Nicolás Garzón Acevedo |
-| Algunos planos de fabricación | David Santiago Pirateque Suárez, con Jorge Nicolás Garzón Acevedo |
+| Diseños primarios de la máquina | Equipo PAI |
+| Tablero eléctrico, diseño de circuitos e Instrumentación | David Steven Pinzón Hernández, Jorge Nicolás Garzón Acevedo |
+| Partes del diseño móvil y las estructuras inferiores | David Santiago Pérez Martínez Samuel Esteban Bermúdez Villareal, Jorge Nicolás Garzón Acevedo |
+| Planos de fabricación | Samuel Esteban Bermúdez Villareal, David Santiago Pirateque Suárez, Jorge Nicolás Garzón Acevedo|
 | Ensamble de la máquina real | Todo el equipo |
-| Liderazgo y participación en todos los ámbitos | Jorge Nicolás Garzón Acevedo |
 
 El detalle está en [CREDITOS.md](CREDITOS.md).
