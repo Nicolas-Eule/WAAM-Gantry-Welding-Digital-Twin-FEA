@@ -1,0 +1,36 @@
+# Parametros comunes del analisis. Cambie aqui y vuelva a ejecutar: julia --project=. ejecutar.jl
+[proceso]
+T_ambiente = 20.0         # C
+T_limpieza = 150.0        # C, la grata entra cuando la ultima capa baja a este valor
+espera_max = 900.0        # s
+enfriamiento_final = 3600.0
+
+[malla]
+ancho_cordon = 6.0        # mm, ancho efectivo del muro de un cordon
+alto_capa = 2.0           # mm
+tamano = 4.0              # mm, a lo largo del cordon
+espesor_sustrato = 9.525  # mm
+margen = 30.0             # mm de sustrato alrededor de la pieza
+capas_sustrato = 3
+
+[fuente]                  # doble elipsoide de Goldak, mm
+af = 5.0
+ar = 9.0
+b = 5.0
+c = 4.0
+
+[frontera]
+h_conv = 15.0             # W/m2K
+h_inferior = 300.0        # W/m2K, contacto con la mesa
+
+[numerico]
+dt_arco = 1.25            # s
+tol = 1e-4
+
+[limpieza]
+eficacia = 0.90           # fraccion del oxido que retira la grata (supuesto)
+flota = 0.80              # fraccion del oxido que el bano arrastra a la superficie siguiente (supuesto)
+
+[servicio]                # cargas de comparacion sobre la cara superior
+traccion = 1000.0         # N, vertical
+lateral = 1000.0          # N, horizontal, en la direccion delgada de la pieza
