@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Gemelo digital WAAM</title>
+<meta name="claude:search" content="Página de investigación sobre un gemelo digital para manufactura aditiva por arco y alambre (WAAM) y el análisis por elementos finitos de limpiar cada capa. Permite elegir entre ocho piezas y ver la animación del depósito, la temperatura y los resultados, y compara Julia con CalculiX. Diseño blanco y gris acero con acento naranja. Informe interactivo, proyecto académico.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121416);--ink:light-dark(#14181b,#f0f2f3);--sub:light-dark(#50595f,#a9b2b8);--steel:light-dark(#e6e9eb,#22272b);--line:light-dark(#c3c9cd,#3b4348);--arc:light-dark(#c8480a,#ff8a45);--old:light-dark(#8d979d,#7d888f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;font-weight:750;margin:0;text-wrap:balance}h1{font-size:clamp(32px,4.6vw,52px);font-stretch:110%}h2{font-size:clamp(26px,3.2vw,38px);font-stretch:106%;margin-bottom:16px}h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 14px;max-width:68ch}a{color:inherit;text-decoration-color:var(--arc);text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid var(--arc);outline-offset:2px}img{max-width:100%;display:block}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:auto}.st{background:var(--steel)}.s{color:var(--sub);font-size:14.5px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:650}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}}
+</style></head><body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);min-height:min(640px,86vh)}.hero img{width:100%;height:100%;object-fit:cover;object-position:62% 60%}
+.hero div{padding:clamp(28px,4vw,64px) clamp(20px,3.5vw,56px) clamp(28px,4vw,64px) max(5vw,16px);align-self:center}.hero p{margin-top:18px}
+nav{position:sticky;top:0;z-index:2;background:var(--ink);color:var(--bg);display:flex;gap:4px;padding:0 max(5vw,16px)}nav a{flex:none;padding:12px 12px;text-decoration:none;font-size:15px;min-height:44px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero img{height:300px;order:-1}}
+</style>
+<header class="hero"><div>
+<h1>Limpiar cada capa aumenta la carga de fluencia calculada entre 10 y 22 %</h1>
+<p>Es el resultado de simular ocho piezas de acero ER70S-6 depositadas por arco y alambre (WAAM), con las mismas trayectorias que ejecuta un gemelo digital de la máquina. A cambio, fabricar toma de 1,5 a 2,2 veces más tiempo.</p>
+<p class="s"><b>Resultado de un modelo.</b> No está validado con ensayos propios.</p>
+<p class="s">Jorge Nicolás Garzón Acevedo<br>Universidad Nacional de Colombia, Sede Bogotá. Diciembre de 2026.</p>
+</div><img src="img/maquina.jpg" alt="Vista del gemelo digital: la pistola deposita la capa 11 de un cilindro sobre la placa"></header>
+<nav class="scroll" aria-label="Secciones"><a href="#gemelo">Gemelo digital</a><a href="#modelo">Modelo</a><a href="#piezas">Piezas</a><a href="#metalurgia">Metalurgia</a><a href="#comparacion">Comparación</a><a href="#limites">Límites</a><a href="#autoria">Autoría</a></nav>
+
+<style>.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}@media(max-width:760px){.two{grid-template-columns:1fr}}.flow{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}.flow li{background:var(--steel);padding:16px}.flow li:nth-child(4){background:var(--arc);color:light-dark(#fff,#121416)}@media(max-width:860px){.flow{grid-template-columns:1fr}}</style>
+<section class="band" id="gemelo"><div class="in"><h2>El gemelo ejecuta la misma trayectoria que se analiza</h2>
+<div class="two"><div><p>DT-WAAM es una aplicación de escritorio para una máquina cartesiana con recorridos de 720 x 650 x 200 mm. Importa la pieza, genera la trayectoria, revisa choques y límites, simula el depósito y exporta un programa firmado.</p>
+<p>La máquina lleva dos herramientas: una pistola, fija o con muñeca de dos ejes, y una grata que limpia cada capa cuando la pieza baja a 150 °C.</p></div>
+<div class="scroll"><table><thead><tr><th>Sistema</th><th>Protocolo</th><th>Puerto</th></tr></thead><tbody><tr><td>PLC o PAC</td><td>OPC UA</td><td>4840</td></tr><tr><td>PLC o PAC</td><td>Modbus TCP</td><td>502</td></tr><tr><td>Raspberry Pi, SCADA, Node-RED</td><td>MQTT</td><td>1883</td></tr><tr><td>Raspberry Pi con ROS 2</td><td>rosbridge</td><td>9090</td></tr></tbody></table></div></div>
+<ol class="flow"><li><h3>Preparar</h3>Modelo 3D, G-code o Python; laminado por capas.</li><li><h3>Revisar</h3>Límites, choques y zonas calientes.</li><li><h3>Depositar</h3>Cada cordón, con su tiempo real.</li><li><h3>Limpiar</h3>Espera a 150 °C y pasada de la grata.</li><li><h3>Analizar</h3>La trayectoria pasa a Gmsh y Julia.</li></ol>
+<p class="s" style="margin-top:14px">La muñeca y la grata todavía no se accionan en la máquina real desde la aplicación.</p></div></section>
+
+<style>.eq{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.eq li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,5fr);gap:8px 28px;padding:18px 0;border-bottom:1px solid var(--line)}.eq i{font:italic 18px/1.5 Cambria,Georgia,serif;overflow-wrap:anywhere}@media(max-width:760px){.eq li{grid-template-columns:1fr}}</style>
+<section class="band st" id="modelo"><div class="in"><h2>Del arco a la resistencia, en cuatro pasos</h2><ul class="eq">
+<li><h3>Temperatura</h3><i>∂H/∂t = div(k ∇T) + q</i><span>Conducción con calor latente. La fuente <i>q</i> es el doble elipsoide de Goldak, que recorre la trayectoria y activa cada elemento.</span></li>
+<li><h3>Microestructura</h3><i>σ<sub>y</sub> = σ<sub>ref</sub> + k (d<sup>-1/2</sup> - d<sub>ref</sub><sup>-1/2</sup>)</i><span>El enfriamiento entre 800 y 500 °C fija el tamaño de grano <i>d</i>, y este, la fluencia.</span></li>
+<li><h3>Óxido atrapado</h3><i>a<sub>k+1</sub> = A<sub>0</sub> + φ (1 - η) a<sub>k</sub></i><span>Óxido en la superficie de cada capa. La grata retira la fracción <i>η</i>, tomada como 0,90. El resto que no flota queda sin unir.</span></li>
+<li><h3>Carga de fluencia</h3><i>F<sub>lim</sub> = min<sub>k</sub> Σ σ<sub>y</sub> (1 - d<sub>k</sub>) A</i><span>Tracción vertical que hace fluir la capa más débil. Aquí <i>d<sub>k</sub></i> es la fracción de la interfaz sin unir.</span></li></ul></div></section>
+
+<style>.pick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}.pick button{font:600 15px Archivo,Arial,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vis{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:20px}.vis figure{margin:0}.vis img{width:100%;background:#fff}.vis #ga{aspect-ratio:560/418}.vis #gt{aspect-ratio:900/340}.vis figcaption{padding-top:8px}@media(max-width:860px){.vis{grid-template-columns:1fr}}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:28px 0}.big b{display:block;font-size:clamp(28px,3.6vw,44px);line-height:1.1;font-stretch:108%;font-variant-numeric:tabular-nums}.big div:first-child b{color:var(--arc)}@media(max-width:760px){.big{grid-template-columns:1fr 1fr}}
+.bars{display:grid;gap:9px;margin-top:20px}.bars>div{display:grid;grid-template-columns:130px minmax(0,1fr) 56px;gap:12px;align-items:center}.bars span{display:flex;height:24px;background:var(--steel)}.st .bars span{background:light-dark(#fff,#121416)}.bars u{display:block;height:100%}.key{display:flex;flex-wrap:wrap;gap:6px 22px}.key u{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px}</style>
+<section class="band" id="piezas"><div class="in"><h2>Ocho piezas, sin y con limpieza</h2><p>Elija una pieza. A la izquierda, el depósito en el gemelo; a la derecha, la temperatura calculada en los dos casos.</p>
+<div class="pick" id="pick" role="group" aria-label="Pieza"></div>
+<div class="vis"><figure><img id="ga" src="img/deposito_cilindro_d80.gif" alt=""><figcaption class="s">Depósito y limpieza en el gemelo</figcaption></figure><figure><img id="gt" src="img/termica_cilindro_d80.gif" alt=""><figcaption class="s">Temperatura por elementos finitos</figcaption></figure></div>
+<div class="big" id="big"></div><div class="scroll"><table id="det"></table></div>
+<h3 style="margin-top:44px">De dónde sale el aumento de la carga de fluencia</h3><p class="s key"><span><u style="background:var(--old)"></u>Esperar a 150 °C</span><span><u style="background:var(--arc)"></u>Retirar el óxido</span></p><div class="bars" id="tot"></div></div></section>
+
+<section class="band st" id="metalurgia"><div class="in"><h2>El óxido corta el grano y debilita la unión</h2>
+<div class="two"><div><p>Con la interfaz limpia, los granos la atraviesan. Con islas de óxido sobre 25 % de ella, la continuidad simulada baja a 81 % y el ancho de grano, de 153 a 109 µm. Donde queda una isla falta unión, y el grano más fino no lo compensa.</p>
+<p>La fatiga es la propiedad más sensible. Para una dureza de 165 HV, una isla de 200 µm baja el límite estimado de 264 a 184 MPa.</p></div>
+<div><h3>Cambio de fluencia al limpiar, cilindro D80</h3><div class="bars" id="mat"></div><p class="s" style="margin-top:14px">Solo ER70S-6 se ajustó a un ensayo publicado. En ERNiCrMo-3 el efecto se tomó nulo porque ensayos en níquel no lo encontraron. Los otros tres son supuestos y no deben citarse como datos.</p></div></div>
+<img src="img/micro.png" alt="Granos simulados con y sin óxido, y resistencia de la interfaz según la cobertura" style="margin-top:28px;background:#fff;width:100%"></div></section>
+
+<style>.cmp{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}@media(max-width:860px){.cmp{grid-template-columns:1fr}}#alt>div{grid-template-columns:178px minmax(0,1fr) 62px}@media(max-width:480px){#alt>div{grid-template-columns:128px minmax(0,1fr) 56px}}</style>
+<section class="band" id="comparacion"><div class="in"><h2>Un segundo programa mostró que el alabeo no es confiable</h2>
+<div class="cmp"><div><h3>Alabeo del muro recto [mm]</h3><div class="bars" id="alt"></div></div>
+<div><p>La mecánica se repitió en CalculiX, un programa libre, con la misma malla, propiedades y temperaturas.</p><p>Los dos programas usan elementos distintos y difieren cuando hay <b>un solo elemento en la altura de cada capa</b>. Al dividir la capa, el alabeo cae a menos de la mitad y todavía no converge. Por eso esta página no informa el alabeo ni la tensión residual de las piezas.</p><p>La carga de fluencia no depende de esa solución mecánica. La temperatura, de la que sí depende, aún no se ha contrastado con otro programa.</p></div></div>
+<h3 style="margin-top:40px">Mismos datos, dos programas</h3><div class="scroll"><table id="ccx"></table></div>
+<h3 style="margin-top:40px">Por qué no hay resultados de ANSYS</h3><p>El acuerdo de Ansys Student prohíbe publicar comparaciones o validaciones sin autorización escrita. También limita usar el programa para evaluar software alternativo y operarlo con inteligencia artificial. Mientras no exista esa autorización, la comparación queda con software libre.</p></div></section>
+
+<section class="band st" id="limites"><div class="in"><h2>Qué falta para usar estos resultados en una pieza real</h2><div class="two"><div>
+<h3>Medir</h3><p>Termopares en el sustrato, probetas de tracción en Z y macrografías, con y sin limpieza, a igual tiempo de espera.</p>
+<h3>Separar el efecto del óxido</h3><p>En el ensayo usado para ajustar ER70S-6, la limpieza y la espera cambiaron juntas. El efecto del óxido es una cota superior.</p></div><div>
+<h3>Refinar</h3><p>Dividir la altura de cada capa hasta que el alabeo y la tensión residual dejen de cambiar, y repetir la térmica con esa malla.</p>
+<h3>Ajustar el proceso</h3><p>Los parámetros son de demostración. No constituyen un procedimiento de soldadura.</p></div></div></div></section>
+
+<section class="band" id="autoria"><div class="in"><h2>Autoría, uso y contacto</h2><div class="two"><div>
+<p>El diseño y desarrollo del gemelo digital corresponden únicamente a <b>Jorge Nicolás Garzón Acevedo</b>. Copyright (c) 2026, todos los derechos reservados.</p>
+<p><b>Solo uso académico.</b> El uso industrial requiere autorización escrita del autor. Quien quiera replicar el mecanismo, o basarse en él, debe contactar antes al autor o al grupo, y citar esta obra.</p>
+<p>Garzón Acevedo, J. N. (2026). <i>DT-WAAM: gemelo digital para manufactura aditiva por arco y alambre</i> (versión 0.9.0) [Software]. Universidad Nacional de Colombia, Sede Bogotá. Modelo de la máquina: equipo PAI WAAM 2026-2S y Grupo de Investigación ARGES.</p>
+<h3>Contacto</h3><p>Jorge Nicolás Garzón Acevedo: jngarzona@unal.edu.co<br>Prof. Juan Hernando Reyes Pacheco, Grupo ARGES: jhreyesp@unal.edu.co<br>David Felipe Ruiz Reyes, líder del Grupo ARGES: daruizre@unal.edu.co</p></div>
+<div class="scroll"><table><thead><tr><th>Contribución a la máquina</th><th>Autores</th></tr></thead><tbody>
+<tr><td>Diseños primarios</td><td>Equipo del Proyecto Aplicado de Ingeniería (PAI)</td></tr><tr><td>Tablero eléctrico</td><td>David Steven Pinzón Hernández, con J. N. Garzón Acevedo</td></tr><tr><td>Partes del diseño móvil y estructuras inferiores</td><td>David Santiago Pérez Martínez y Samuel Esteban Bermúdez Villareal, con J. N. Garzón Acevedo</td></tr><tr><td>Algunos planos de fabricación</td><td>David Santiago Pirateque Suárez, con J. N. Garzón Acevedo</td></tr><tr><td>Ensamble</td><td>Todo el equipo</td></tr><tr><td>Liderazgo</td><td>Jorge Nicolás Garzón Acevedo</td></tr></tbody></table></div></div></div></section>
+
+<script>{
+const P=[{"id":"muro_recto","n":"Muro recto","capas":12,"t":[16,30],"T":[256,102],"F":[283,286,317],"esp":1.2,"tot":12.1,"hv":[161,162],"g":[8.9,8.5],"t85":[16.7,15.5],"ox":[10.5,0.2],"fat":[181,259]},{"id":"cilindro_d80","n":"Cilindro D80","capas":15,"t":[27,47],"T":[238,87],"F":[469,472,527],"esp":0.6,"tot":12.4,"hv":[160,161],"g":[8.9,8.8],"t85":[17.0,16.4],"ox":[11.0,0.2],"fat":[181,257]},{"id":"torre_hexagonal","n":"Torre hexagonal","capas":20,"t":[33,65],"T":[331,95],"F":[380,389,437],"esp":2.3,"tot":15.0,"hv":[157,158],"g":[9.9,9.4],"t85":[20.9,18.8],"ox":[11.3,0.2],"fat":[179,254]},{"id":"muro_sinusoidal","n":"Muro ondulado","capas":15,"t":[23,41],"T":[271,91],"F":[336,339,379],"esp":0.9,"tot":12.7,"hv":[159,160],"g":[9.2,9.0],"t85":[18.3,17.3],"ox":[11.0,0.2],"fat":[180,256]},{"id":"cilindro_doble_pared","n":"Cilindro doble","capas":12,"t":[34,56],"T":[226,89],"F":[817,830,926],"esp":1.7,"tot":13.4,"hv":[168,170],"g":[7.1,6.6],"t85":[10.5,9.1],"ox":[10.5,0.2],"fat":[186,273]},{"id":"jarron_hexagonal_girado","n":"Jarrón girado","capas":30,"t":[53,117],"T":[397,104],"F":[382,401,451],"esp":4.7,"tot":18.0,"hv":[154,156],"g":[11.1,10.1],"t85":[26.4,21.7],"ox":[11.5,0.2],"fat":[177,250]},{"id":"brida_con_agujero","n":"Brida","capas":8,"t":[66,100],"T":[186,54],"F":[2952,2989,3251],"esp":1.2,"tot":10.1,"hv":[173,174],"g":[6.2,6.1],"t85":[8.3,8.1],"ox":[9.1,0.2],"fat":[189,279]},{"id":"soporte_L","n":"Soporte en L","capas":20,"t":[60,121],"T":[355,96],"F":[834,905,1018],"esp":8.5,"tot":22.1,"hv":[158,165],"g":[9.7,7.9],"t85":[20.3,13.5],"ox":[11.3,0.2],"fat":[179,264]}],ALT=[["Julia, 1 por capa",0.521426,"ink"],["CalculiX, 1 por capa",0.7715,"arc"],["CalculiX, 2 por capa",0.2021,"arc"],["CalculiX, 4 por capa",0.2814,"arc"],["CalculiX, cuadrático",0.0762263,"arc"]],CCX=[["Muro, carga lateral elástica","Desplazamiento [mm]",0.0100972,0.00852693,4],["Muro, 4 mm","Alabeo [mm]",0.521426,0.771481,2],["Muro, 2,5 mm","Alabeo [mm]",0.711816,0.897242,2],["Muro, 1,7 mm","Alabeo [mm]",0.825061,0.951619,2],["Cilindro D80","Alabeo [mm]",0.312826,0.415838,2],["Cilindro D80","Tensión media [MPa]",178.137,195.902,0]],$=i=>document.getElementById(i),n=(v,d=0)=>v.toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d});
+const bar=(t,parts,v)=>`<div><div>${t}</div><span>${parts.map(([w,c])=>`<u style="width:${w}%;background:var(--${c})"></u>`).join('')}</span><b>${v}</b></div>`;
+const show=id=>{const p=P.find(x=>x.id===id);$('ga').src=`img/deposito_${id}.gif`;$('gt').src=`img/termica_${id}.gif`;$('ga').alt=`Depósito de ${p.n}`;$('gt').alt=`Temperatura calculada de ${p.n}, sin y con limpieza`;
+[...$('pick').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+$('big').innerHTML=[['+'+n(p.tot)+' %','carga de fluencia'],[n(p.F[0])+' a '+n(p.F[2])+' kN','de sin a con limpieza'],['x '+n(p.t[1]/p.t[0],1),'tiempo de fabricación'],[p.capas,'capas']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+$('det').innerHTML='<thead><tr><th>Magnitud</th><th>Sin limpieza</th><th>Con limpieza</th></tr></thead><tbody>'+[['Tiempo de fabricación [min]',p.t,0],['Temperatura máxima entre capas [°C]',p.T,0],['Enfriamiento de 800 a 500 °C [s]',p.t85,1],['Tamaño de grano [µm]',p.g,1],['Dureza [HV]',p.hv,0],['Óxido atrapado en la interfaz [%]',p.ox,1],['Límite de fatiga estimado [MPa]',p.fat,0]].map(([a,v,d])=>`<tr><td>${a}</td><td>${n(v[0],d)}</td><td>${n(v[1],d)}</td></tr>`).join('')+'</tbody>'};
+$('pick').innerHTML=P.map(p=>`<button type="button" data-id="${p.id}">${p.n}</button>`).join('');$('pick').addEventListener('click',e=>{if(e.target.dataset.id)show(e.target.dataset.id)});show('cilindro_d80');
+$('tot').innerHTML=P.map(p=>bar(p.n,[[p.esp/25*100,'old'],[(p.tot-p.esp)/25*100,'arc']],'+'+n(p.tot)+' %')).join('');
+$('mat').innerHTML=[['E71T-11',19],['ER70S-6',8],['ER5356',4],['ER316LSi',3],['ERNiCrMo-3',0]].map(([a,v])=>bar(a,[[v/22*100,'arc']],(v?'+':'')+v+' %')).join('');
+$('alt').innerHTML=ALT.map(([a,v,c])=>bar(a,[[v*100,c]],n(v,2))).join('');
+$('ccx').innerHTML='<thead><tr><th>Caso</th><th>Magnitud</th><th>Julia</th><th>CalculiX</th></tr></thead><tbody>'+CCX.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${n(r[2],r[4])}</td><td>${n(r[3],r[4])}</td></tr>`).join('')+'</tbody>';
+}</script></body></html>

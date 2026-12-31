@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: Si utiliza este software, cítelo con estos datos. Uso académico; para uso industrial, escriba al autor.
+title: "DT-WAAM: gemelo digital para manufactura aditiva por arco y alambre"
+type: software
+version: 0.9.0
+date-released: 2026-12-30
+authors:
+  - family-names: Garzón Acevedo
+    given-names: Jorge Nicolás
+    email: jngarzona@unal.edu.co
+    affiliation: Universidad Nacional de Colombia, Sede Bogotá
+license-url: https://github.com/USUARIO/dt-waam/blob/main/LICENSE.md
+repository-code: https://github.com/USUARIO/dt-waam
+keywords: [WAAM, gemelo digital, manufactura aditiva, soldadura, elementos finitos, Julia, Gmsh, OPC UA, MQTT]
