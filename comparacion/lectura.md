@@ -1,0 +1,5 @@
+- **Los dos programas calculan lo mismo, pero con elementos distintos.** En la carga elástica, el elemento cuadrático sirve de referencia: Julia queda a 3,5 % y el lineal de CalculiX, a 12,6 %.
+- **El alabeo no es confiable en ninguno de los dos.** Con un elemento por capa, CalculiX da entre 15 y 48 % más que Julia. La diferencia baja al refinar a lo largo del cordón, pero ambos valores siguen subiendo.
+- **La altura de la capa es lo que más pesa.** Al dividirla en dos y en cuatro, el alabeo del muro pasa de 0,77 a 0,20 y 0,28 mm; con elementos cuadráticos es 0,08 mm. En el cilindro pasa de 0,42 a 0,06 mm con dos. Todavía no converge.
+- **Causa probable.** Cada capa nueva se contrae cerca de 1,2 % y deforma plásticamente la anterior. Un solo elemento lineal no representa ese gradiente.
+- **La carga de fluencia no usa esta solución mecánica.** Depende de la temperatura y de la metalurgia, que no se compararon con CalculiX.

@@ -1,0 +1,201 @@
+[
+ {
+  "id": "dtw_tab",
+  "type": "tab",
+  "label": "DT-WAAM ↔ PLC",
+  "disabled": false,
+  "info": "Puente entre el gemelo digital DT-WAAM (MQTT) y el PLC. Incluye un PLC simulado para probar; sustitúyalo por los nodos de su PLC."
+ },
+ {
+  "id": "dtw_broker",
+  "type": "mqtt-broker",
+  "name": "Broker DT-WAAM",
+  "broker": "localhost",
+  "port": "1883",
+  "clientid": "",
+  "autoConnect": true,
+  "usetls": false,
+  "protocolVersion": "4",
+  "keepalive": "60",
+  "cleansession": true,
+  "autoUnsubscribe": true
+ },
+ {
+  "id": "dtw_c1",
+  "type": "comment",
+  "z": "dtw_tab",
+  "name": "Comandos: gemelo → PLC",
+  "info": "",
+  "x": 150,
+  "y": 60,
+  "wires": []
+ },
+ {
+  "id": "dtw_in",
+  "type": "mqtt in",
+  "z": "dtw_tab",
+  "name": "waam/cmd",
+  "topic": "waam/cmd",
+  "qos": "1",
+  "datatype": "json",
+  "broker": "dtw_broker",
+  "nl": false,
+  "rap": true,
+  "rh": 0,
+  "inputs": 0,
+  "x": 130,
+  "y": 120,
+  "wires": [
+   [
+    "dtw_f1"
+   ]
+  ]
+ },
+ {
+  "id": "dtw_f1",
+  "type": "function",
+  "z": "dtw_tab",
+  "name": "Comando → variables PLC",
+  "func": "// Comando JSON del gemelo -> objeto {variable: valor} para el PLC (mismo contrato que OPC UA/Modbus directo)\nconst c = msg.payload, plc = flow.get('plc') || { PosX: 0, PosY: 0, PosZ: 0 };\nconst COD = { home: 2, start: 3, pause: 4, resume: 5, stop: 6, reset: 7, estop: 8 };\nlet o = null;\nif (c.cmd === 'move') o = { CmdCodigo: 1, ObjX: c.x ?? plc.PosX, ObjY: c.y ?? plc.PosY, ObjZ: c.z ?? plc.PosZ, Avance: c.f || 600, ArcoReq: !!c.arc };\nelse if (c.cmd === 'jog') { o = { CmdCodigo: 1, ObjX: plc.PosX, ObjY: plc.PosY, ObjZ: plc.PosZ, Avance: c.f || 600, ArcoReq: false }; o['Obj' + c.axis.toUpperCase()] += c.dist; }\nelse if (c.cmd === 'arc') o = { CmdCodigo: 9, ArcoReq: !!c.on };\nelse if (c.cmd === 'set') o = { SetVoltaje: c.V, SetVelAlambre: c.wfs };\nelse if (COD[c.cmd]) o = { CmdCodigo: COD[c.cmd] };\nif (!o) return null;\nif (o.CmdCodigo) { const s = ((flow.get('seq') || 0) + 1) % 30000; flow.set('seq', s); o.CmdSeq = s; }   // el PLC ejecuta en el cambio de CmdSeq\nmsg.payload = o; return msg;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 370,
+  "y": 120,
+  "wires": [
+   [
+    "dtw_f2",
+    "dtw_dbg"
+   ]
+  ]
+ },
+ {
+  "id": "dtw_f2",
+  "type": "function",
+  "z": "dtw_tab",
+  "name": "PLC simulado: escritura (reemplazar)",
+  "func": "// PLC SIMULADO (escritura). Reemplace este nodo por el de escritura de su PLC (S7 / OPC UA / Modbus).\nconst p = flow.get('plc') || { PosX: 0, PosY: 0, PosZ: 0, Estado: 0, ArcoOn: false, Ocupado: false, Referenciado: true, Voltaje: 0, Corriente: 0, VelAlambre: 0, Gas: 0, Linea: 0, obj: null, setV: 18, setW: 4 };\nconst w = msg.payload;\nif (w.SetVoltaje) p.setV = w.SetVoltaje; if (w.SetVelAlambre) p.setW = w.SetVelAlambre;\nif (w.CmdCodigo === 1) { p.obj = { x: w.ObjX, y: w.ObjY, z: w.ObjZ, f: w.Avance }; p.ArcoOn = !!w.ArcoReq; }\nelse if (w.CmdCodigo === 9) p.ArcoOn = !!w.ArcoReq;\nelse if (w.CmdCodigo === 2) p.obj = { x: 0, y: 0, z: p.PosZ, f: 1500 };\nelse if (w.CmdCodigo === 6 || w.CmdCodigo === 4) { p.obj = null; p.ArcoOn = false; }\nelse if (w.CmdCodigo === 8) { p.obj = null; p.ArcoOn = false; p.Estado = 4; }\nelse if (w.CmdCodigo === 7) p.Estado = 0;\nflow.set('plc', p); return null;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 690,
+  "y": 120,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "dtw_dbg",
+  "type": "debug",
+  "z": "dtw_tab",
+  "name": "variables a escribir",
+  "active": false,
+  "tosidebar": true,
+  "console": false,
+  "tostatus": false,
+  "complete": "payload",
+  "targetType": "msg",
+  "x": 660,
+  "y": 180,
+  "wires": []
+ },
+ {
+  "id": "dtw_c2",
+  "type": "comment",
+  "z": "dtw_tab",
+  "name": "Telemetría: PLC → gemelo (10 Hz)",
+  "info": "",
+  "x": 180,
+  "y": 260,
+  "wires": []
+ },
+ {
+  "id": "dtw_tick",
+  "type": "inject",
+  "z": "dtw_tab",
+  "name": "cada 100 ms",
+  "props": [
+   {
+    "p": "payload"
+   }
+  ],
+  "repeat": "0.1",
+  "crontab": "",
+  "once": true,
+  "onceDelay": 0.5,
+  "topic": "",
+  "payload": "",
+  "payloadType": "date",
+  "x": 140,
+  "y": 320,
+  "wires": [
+   [
+    "dtw_f3"
+   ]
+  ]
+ },
+ {
+  "id": "dtw_f3",
+  "type": "function",
+  "z": "dtw_tab",
+  "name": "PLC simulado: lectura (reemplazar)",
+  "func": "// PLC SIMULADO (lectura, cada 100 ms). Reemplace este nodo por el de lectura cíclica de su PLC.\nconst p = flow.get('plc'); if (!p) return null; const dt = 0.1;\nif (p.obj && p.Estado !== 4) {\n  const d = [p.obj.x - p.PosX, p.obj.y - p.PosY, p.obj.z - p.PosZ], L = Math.hypot(...d), s = p.obj.f / 60 * dt;\n  if (L <= s) { p.PosX = p.obj.x; p.PosY = p.obj.y; p.PosZ = p.obj.z; p.obj = null; } else { p.PosX += d[0] / L * s; p.PosY += d[1] / L * s; p.PosZ += d[2] / L * s; }\n}\np.Ocupado = !!p.obj; p.Voltaje = p.ArcoOn ? p.setV : 0; p.VelAlambre = p.ArcoOn ? p.setW : 0; p.Corriente = p.ArcoOn ? 30 + 31 * p.setW : 0; p.Gas = p.ArcoOn ? 15 : 0;\nflow.set('plc', p); msg.payload = p; return msg;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 400,
+  "y": 320,
+  "wires": [
+   [
+    "dtw_f4"
+   ]
+  ]
+ },
+ {
+  "id": "dtw_f4",
+  "type": "function",
+  "z": "dtw_tab",
+  "name": "Variables PLC → estado JSON",
+  "func": "// Variables del PLC -> telemetría JSON para el gemelo (tema waam/state)\nconst p = msg.payload, EST = ['IDLE', 'RUN', 'HOLD', 'ALARM', 'ESTOP', 'HOMING'];\nflow.set('plc', Object.assign(flow.get('plc') || {}, p));\nmsg.payload = { x: p.PosX, y: p.PosY, z: p.PosZ, status: EST[p.Estado] || 'IDLE', arc: !!p.ArcoOn, busy: !!p.Ocupado, homed: !!p.Referenciado,\n  V: p.Voltaje, I: p.Corriente, wfs: p.VelAlambre, gas: p.Gas, line: p.Linea || 0 };\nif (p.Temperatura != null) msg.payload.temp = p.Temperatura;\nreturn msg;",
+  "outputs": 1,
+  "timeout": 0,
+  "noerr": 0,
+  "initialize": "",
+  "finalize": "",
+  "libs": [],
+  "x": 700,
+  "y": 320,
+  "wires": [
+   [
+    "dtw_out"
+   ]
+  ]
+ },
+ {
+  "id": "dtw_out",
+  "type": "mqtt out",
+  "z": "dtw_tab",
+  "name": "waam/state",
+  "topic": "waam/state",
+  "qos": "0",
+  "retain": "false",
+  "respTopic": "",
+  "contentType": "",
+  "userProps": "",
+  "correl": "",
+  "expiry": "",
+  "broker": "dtw_broker",
+  "x": 950,
+  "y": 320,
+  "wires": []
+ }
+]

@@ -1,0 +1,16 @@
+caso,magnitud,julia,calculix_lineal,calculix_cuadratico
+Muro carga lateral elastica,Desplazamiento de la carga [mm],0.0100972,0.00852693,0.0097549
+Muro carga lateral elastica,von Mises medio de la pieza [MPa],6.89668,5.8831,6.30014
+Muro carga lateral elastica,von Mises percentil 95 [MPa],12.0094,9.908,10.4614
+Muro malla de 4 mm,Alabeo [mm],0.521426,0.771481,0.0762263
+Muro malla de 4 mm,von Mises medio de la pieza [MPa],97.7765,114.423,82.8107
+Muro malla de 4 mm,von Mises percentil 95 [MPa],295.725,253.042,241.18
+Muro malla de 2.5 mm,Alabeo [mm],0.711816,0.897242,
+Muro malla de 2.5 mm,von Mises medio de la pieza [MPa],95.5554,123.999,
+Muro malla de 2.5 mm,von Mises percentil 95 [MPa],260.981,230.415,
+Muro malla de 1.7 mm,Alabeo [mm],0.825061,0.951619,
+Muro malla de 1.7 mm,von Mises medio de la pieza [MPa],232.768,179.257,
+Muro malla de 1.7 mm,von Mises percentil 95 [MPa],314.161,276.004,
+Cilindro D80 malla de 4 mm,Alabeo [mm],0.312826,0.415838,
+Cilindro D80 malla de 4 mm,von Mises medio de la pieza [MPa],178.137,195.902,
+Cilindro D80 malla de 4 mm,von Mises percentil 95 [MPa],312.958,327.245,
