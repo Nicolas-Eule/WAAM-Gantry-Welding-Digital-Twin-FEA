@@ -1,0 +1,34 @@
+[automata_con]
+ancho_desv = 34.87383122766687
+ancho_um = 153.11688311688314
+cobertura = 0.0
+epitaxia = 1.0
+epitaxia_desv = 0.0
+
+[automata_sin]
+ancho_desv = 26.3423122124477
+ancho_um = 108.72680810761307
+cobertura = 0.25
+epitaxia = 0.8092187500000001
+epitaxia_desv = 0.016433544472467636
+
+[[rve]]
+Kt = 0.9999999999999715
+cobertura = 0.0
+relativa = 1.0
+[[rve]]
+Kt = 3.131902391213889
+cobertura = 0.125
+relativa = 0.8541458655725024
+[[rve]]
+Kt = 3.2082340400834997
+cobertura = 0.25
+relativa = 0.8293496686584115
+[[rve]]
+Kt = 3.326798713018428
+cobertura = 0.375
+relativa = 0.8105977520292323
+[[rve]]
+Kt = 3.746766688533754
+cobertura = 0.5
+relativa = 0.7930032466721023
