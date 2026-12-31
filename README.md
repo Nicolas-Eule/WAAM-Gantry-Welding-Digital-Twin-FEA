@@ -1,4 +1,4 @@
-# DT-WAAM: gemelo digital para manufactura aditiva por arco y alambre, con análisis termomecánico y metalúrgico de la limpieza entre capas, en sistema robotizado Gantry 
+# DT-WAAM: gemelo digital para manufactura aditiva por arco y alambre, con análisis termomecánico y metalúrgico de la limpieza entre capas
 
 **Jorge Nicolás Garzón Acevedo**
 
@@ -7,6 +7,8 @@ Universidad Nacional de Colombia, Sede Bogotá
 Correspondencia: jngarzona@unal.edu.co
 
 Versión 0.9.0 - diciembre de 2026 - Uso exclusivamente académico ([licencia](LICENSE.md))
+
+**Página web interactiva de la investigación: [abrir Gemelo digital WAAM](https://nicolas-eule.github.io/WAAM-Gantry-Welding-Digital-Twin-FEA/)**
 
 ![Máquina WAAM durante la limpieza de una capa](docs/img/simulacion.png)
 
@@ -660,7 +662,7 @@ Cada resultado `*_campos.msh` se abre directamente en Gmsh. Los parámetros se c
 | [julia](julia) | Solo Julia: modelo con Gmsh, trayectorias, parámetros, resultados y figuras |
 | [comparacion](comparacion/README.md) | Julia frente a CalculiX: modelos, programa de comparación y resultados |
 | [ansys](ansys/README.md) | Solo ANSYS: estado de la licencia y qué falta. Sin resultados |
-| [web](web) | Página web de la investigación |
+| [web](web) | Página web de la investigación: [abrirla](https://nicolas-eule.github.io/WAAM-Gantry-Welding-Digital-Twin-FEA/) |
 | [docs](docs) | Arquitectura, contrato de datos, seguridad y normas |
 | [integraciones](integraciones) | Node-RED y Raspberry Pi |
 
@@ -699,22 +701,18 @@ Copyright (c) 2026 **Jorge Nicolás Garzón Acevedo**. Todos los derechos reserv
 
 > Garzón Acevedo, J. N. (2026). *DT-WAAM: gemelo digital para manufactura aditiva por arco y alambre* (versión 0.9.0) [Software]. Universidad Nacional de Colombia, Sede Bogotá. Modelo de la máquina: equipo PAI WAAM 2026-2S y Grupo de Investigación ARGES.
 
-Documentos: [licencia](LICENSE.md), [términos de uso](TERMINOS.md), [privacidad](PRIVACIDAD.md), [seguridad](SECURITY.md) y [componentes de terceros](AVISOS_TERCEROS.md).
+Documentos: [licencia](LICENSE.md), [créditos](CREDITOS.md), [términos de uso](TERMINOS.md), [privacidad](PRIVACIDAD.md), [seguridad](SECURITY.md) y [componentes de terceros](AVISOS_TERCEROS.md).
 
 ## 14. Créditos
 
-El diseño y desarrollo de este gemelo digital y el análisis multifásico con elementos finitos y de modelación matemática de los sistemas corresponden únicamente a **Jorge Nicolás Garzón Acevedo**.
-
-
+El diseño y desarrollo de este gemelo digital y el análisis multifísico con elementos finitos y de modelación matemática de los sistemas corresponden únicamente a **Jorge Nicolás Garzón Acevedo**.
 
 El modelado y el diseño de la máquina se realizaron con el equipo del Proyecto Aplicado de Ingeniería (PAI), Universidad Nacional de Colombia, Sede Bogotá, equipo que tuve el honor de liderar.
 
 | Contribución | Autores |
 |---|---|
 | Diseños primarios de la máquina | Equipo PAI |
-| Tablero eléctrico, diseño de circuitos e Instrumentación | David Steven Pinzón Hernández, Jorge Nicolás Garzón Acevedo |
-| Partes del diseño móvil y las estructuras inferiores | David Santiago Pérez Martínez Samuel Esteban Bermúdez Villareal, Jorge Nicolás Garzón Acevedo |
-| Planos de fabricación | Samuel Esteban Bermúdez Villareal, David Santiago Pirateque Suárez, Jorge Nicolás Garzón Acevedo|
+| Tablero eléctrico, diseño de circuitos e instrumentación | David Steven Pinzón Hernández, Jorge Nicolás Garzón Acevedo |
+| Partes del diseño móvil y las estructuras inferiores | David Santiago Pérez Martínez, Samuel Esteban Bermúdez Villareal, Jorge Nicolás Garzón Acevedo |
+| Planos de fabricación | Samuel Esteban Bermúdez Villareal, David Santiago Pirateque Suárez, Jorge Nicolás Garzón Acevedo |
 | Ensamble de la máquina real | Todo el equipo |
-
-El detalle está en [CREDITOS.md](CREDITOS.md).
